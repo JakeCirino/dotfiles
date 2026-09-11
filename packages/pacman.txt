@@ -19,6 +19,9 @@ zoxide                # smart cd
 broot                 # directory tree nav
 fzf                   # fuzzy finder
 
+# dev tools
+openai-codex          # 'codex' CLI (OpenAI coding agent)
+
 # fonts
 ttf-jetbrains-mono
 ttf-jetbrains-mono-nerd
