@@ -1,0 +1,14 @@
+# Packages held back from upgrades (written to IgnorePkg in /etc/pacman.conf
+# by scripts/00-hold-packages.sh). Remove a line and re-run that step to unpin.
+#
+# 2026-12-07: nvidia 620.73 (with kernel 7.3.6) on KWin Wayland logs
+# "Pageflip timed out! This is a bug in the nvidia-drm kernel driver" every
+# second, turning the desktop into a slideshow at any refresh rate. Rolled back
+# to nvidia 615.71.09 / kernel 7.2.6 / egl-wayland 1.1.22 and held them.
+# nvidia-open is built against a specific kernel, so the kernel is held too.
+# Unpin once a newer nvidia release fixes the pageflip timeouts.
+linux
+linux-headers
+nvidia-open
+nvidia-utils
+egl-wayland
