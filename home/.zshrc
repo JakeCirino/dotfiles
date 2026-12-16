@@ -126,5 +126,3 @@ case ":$PATH:" in
   *) export PATH="$PNPM_HOME:$PATH" ;;
 esac
 # pnpm end
-# Added by NemoClaw installer
-export PATH="$HOME/.npm-global/bin:$PATH"
