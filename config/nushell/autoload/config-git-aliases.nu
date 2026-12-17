@@ -2,15 +2,6 @@ export def git_current_branch [] {
   git rev-parse --abbrev-ref HEAD
 }
 
-export def git_main_branch [] {
-  git remote show origin
-  | lines
-  | str trim
-  | find --regex 'HEAD .*?[：: ].+'
-  | first
-  | str replace --regex 'HEAD .*?[：: ]\s*(.+)' '$1'
-}
-
 export def gupdate [] {
   git fetch --all --prune
   git pull --all
@@ -59,16 +50,10 @@ export alias gcsm = git commit --signoff --message
 export alias gcas = git commit --all --signoff
 export alias gcasm = git commit --all --signoff --message
 export alias gcb = git checkout -b
-export alias gcd = git checkout develop
 export alias gcf = git config --list
 
 export alias gcl = git clone --recurse-submodules
 export alias gclean = git clean --interactive -d
-export def gpristine [] {
-  git reset --hard
-  git clean -d --force -x
-}
-export alias gcm = git checkout (git_main_branch)
 export alias gcmsg = git commit --message
 export alias gco = git checkout
 export alias gcor = git checkout --recurse-submodules
@@ -93,8 +78,6 @@ export alias gf = git fetch
 export alias gfa = git fetch --all --prune
 export alias gfo = git fetch origin
 
-export alias gg = git gui citool
-export alias gga = git gui citool --amend
 
 export alias ghh = git help
 
@@ -119,15 +102,10 @@ export alias gm = git merge
 export alias gmtl = git mergetool --no-prompt
 export alias gmtlvim = git mergetool --no-prompt --tool=vimdiff
 export alias gma = git merge --abort
-export def gmom [] {
-  let main = (git_main_branch)
-  git merge $"origin/($main)"
-}
 
 export alias gp = git push
 export alias gpd = git push --dry-run
 export alias gpf = git push --force-with-lease
-export alias gpf! = git push --force
 export def gpoat [] {
   git push origin --all; git push origin --tags
 }
@@ -148,9 +126,7 @@ export alias gra = git remote add
 export alias grb = git rebase
 export alias grba = git rebase --abort
 export alias grbc = git rebase --continue
-export alias grbd = git rebase develop
 export alias grbi = git rebase --interactive
-export alias grbm = git rebase (git_main_branch)
 export alias grbo = git rebase --onto
 export alias grbs = git rebase --skip
 export alias grev = git revert
@@ -171,12 +147,10 @@ export alias grup = git remote update
 export alias grv = git remote --verbose
 
 export alias gsb = git status --short --branch
-export alias gsd = git svn dcommit
 export alias gsh = git show
 export alias gshs = git show -s
 export alias gsi = git submodule init
 export alias gsps = git show --pretty=short --show-signature
-export alias gsr = git svn rebase
 export alias gss = git status --short
 export alias gst = git status
 
@@ -192,21 +166,20 @@ export alias gstall = git stash --all
 export alias gsu = git submodule update
 export alias gsw = git switch
 export alias gswc = git switch --create
-export alias gswm = git switch (git_main_branch)
 
 export alias gts = git tag --sign
 export def gtv [] {
   git tag | lines | sort
 }
-export alias glum = git pull upstream (git_main_branch)
 
+# Undo the last commit, keeping its changes staged. Don't use on commits already pushed.
+export alias gundo = git reset --soft HEAD~1
 export alias gunignore = git update-index --no-assume-unchanged
 export alias gup = git pull --rebase
 export alias gupv = git pull --rebase --verbose
 export alias gupa = git pull --rebase --autostash
 export alias gupav = git pull --rebase --autostash --verbose
 
-export alias gwch = git whatchanged -p --abbrev-commit --pretty=medium
 
 export alias gwt = git worktree
 export alias gwta = git worktree add

@@ -40,9 +40,6 @@ export alias yqs = yay -Qs
 export alias yr = yay -R --noconfirm
 export alias yrs = yay -Rs --noconfirm
 
-export alias zj = zellij
-export alias zja = zellij attach
-
 # LSD
 export alias lsd = ^lsd --color=always --icon=always --group-dirs=first --git
 export alias l = lsd -la
@@ -51,7 +48,6 @@ export alias lt = lsd -la --tree
 
 # Just
 export alias j = just
-export alias gj = just --global-justfile
 export alias jl = just --list
 
 # Bat
