@@ -56,7 +56,7 @@ export def --wrapped gh-fork [
 
 # Gets a less cluttered $env.
 export def nv [] {
-  $env | reject config LS_COLORS ENV_CONVERSIONS PROMPT_COMMAND PROMPT_COMMAND_RIGHT PROMPT_INDICATOR PROMPT_MULTILINE_INDICATOR
+  $env | reject -o config LS_COLORS ENV_CONVERSIONS PROMPT_COMMAND PROMPT_COMMAND_RIGHT PROMPT_INDICATOR PROMPT_MULTILINE_INDICATOR
 }
 
 # Shows the terminal cheatsheet. Add words to filter it, e.g. `keys split`.

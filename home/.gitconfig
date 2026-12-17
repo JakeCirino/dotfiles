@@ -9,9 +9,7 @@
   autoSetupRemote = true
 [delta]
   hunk-header-decoration-style = ul
-  plus-color = "#012800"
-  minus-color = "#340001"
-  syntax-theme = gruvbox-dark
+  syntax-theme = ansi
 [interactive]
   diffFilter = delta --color-only
 [filter "lfs"]

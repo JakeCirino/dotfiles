@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
 """Pick kitty colours and visual style with a live preview.
 
-Run it from any terminal:  ~/.config/kitty/theme-picker.py
+Run it from any terminal:  kitty-theme
 
 It opens a separate kitty "preview" window and shows fzf menus where you ran
 it. Moving the highlight in a menu applies that choice to the preview window
-immediately; Enter keeps it, Esc goes back to what you had. "Save" writes
-theme.conf next to this script (kitty.conf includes it); nothing touches your
-real config until then.
+immediately; Enter keeps it, Esc goes back to what you had. Nothing changes
+until you save, which writes config/kitty/theme.conf in the dotfiles repo
+(kitty.conf includes it) and reloads every running kitty.
+
+Nushell, fzf, yazi, bat, delta and lazygit use the terminal's 16 colours
+rather than colours of their own, so they follow the theme with no extra step.
 
 Colour themes come from kitty's own theme collection, the same one
 `kitten themes` uses. Needs: kitty, fzf.
@@ -24,11 +27,13 @@ import tempfile
 import time
 import zipfile
 
+# This file lives at <repo>/home/.local/bin/kitty-theme; ~/.local/bin/kitty-theme
+# is a stow symlink to it, so resolving it finds the repo.
 SELF = os.path.realpath(__file__)
-HERE = os.path.dirname(SELF)
-REPO = os.path.dirname(os.path.dirname(HERE))
-KITTY_CONF = os.path.join(HERE, 'kitty.conf')
-THEME_CONF = os.path.join(HERE, 'theme.conf')
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(SELF))))
+KITTY_DIR = os.path.join(REPO, 'config', 'kitty')
+KITTY_CONF = os.path.join(KITTY_DIR, 'kitty.conf')
+THEME_CONF = os.path.join(KITTY_DIR, 'theme.conf')
 CACHE = os.environ.get('XDG_CACHE_HOME') or os.path.expanduser('~/.cache')
 THEMES_ZIP = os.path.join(CACHE, 'kitty', 'kitty-themes.zip')
 ZIP_ROOT = 'kitty-themes-master/'
@@ -239,7 +244,8 @@ def save(state):
     body = build_conf(state)
     header = (
         '# kitty appearance: fonts, colours and visual style.\n'
-        '# Written by theme-picker.py; re-running it overwrites this file.\n'
+        '# Written by kitty-theme (home/.local/bin in the dotfiles); re-running it\n'
+        '# overwrites this file.\n'
         f'{STATE_MARK}{json.dumps(state)}\n\n'
     )
     with open(THEME_CONF, 'w') as f:
@@ -326,7 +332,7 @@ def pick(key, state):
 def main():
     for cmd in ('kitty', 'kitten', 'fzf'):
         if not shutil.which(cmd):
-            sys.exit(f'theme-picker needs `{cmd}` on PATH.')
+            sys.exit(f'kitty-theme needs `{cmd}` on PATH.')
     ensure_themes()
 
     tmp = tempfile.mkdtemp(prefix='kitty-theme-picker-',
@@ -344,6 +350,7 @@ def main():
         f.write(build_conf(state))
     proc = launch_preview()
     last = MENU[0]
+    saved_now = False
     try:
         while True:
             if proc.poll() is not None:
@@ -351,7 +358,7 @@ def main():
                 proc = launch_preview()
             rows = [(k, f'{TITLES[k]:<16} {label(k, state.get(k, ""))}') for k in MENU]
             changed = state != saved
-            rows += [('save', '\x1b[32m✔ Save to theme.conf and quit\x1b[0m'),
+            rows += [('save', '\x1b[32m✔ Save to dotfiles, reload kitty and quit\x1b[0m'),
                      ('quit', '\x1b[31m✘ Quit without saving\x1b[0m'
                       + (' (discard changes)' if changed else ''))]
             choice = fzf(rows, 'kitty theme picker · Enter opens a menu', current=last)
@@ -366,9 +373,8 @@ def main():
                 return
             if choice == 'save':
                 save(state)
+                saved_now = True
                 print(f'Saved {THEME_CONF}')
-                print('Reload open kitty windows with:  kill -USR1 <kitty pid>  '
-                      '(or restart kitty)')
                 return
             last = choice
             result = pick(choice, state)
@@ -381,7 +387,27 @@ def main():
     finally:
         if proc.poll() is None:
             proc.terminate()
+            try:
+                proc.wait(5)
+            except subprocess.TimeoutExpired:
+                proc.kill()
         shutil.rmtree(tmp, ignore_errors=True)
+        if saved_now:
+            reload_kitty(skip=proc.pid)
+
+
+def reload_kitty(skip=None):
+    """Make every running kitty of this user re-read its config (SIGUSR1)."""
+    out = subprocess.run(['pgrep', '-u', str(os.getuid()), '-x', 'kitty'],
+                         capture_output=True, text=True).stdout
+    pids = [int(p) for p in out.split() if int(p) != skip]
+    for pid in pids:
+        try:
+            os.kill(pid, signal.SIGUSR1)
+        except ProcessLookupError:
+            pass
+    print(f'Reloaded {len(pids)} running kitty instance(s).' if pids
+          else 'No running kitty to reload.')
 
 
 # --- subcommands run by fzf and inside the preview window ---------------------
@@ -480,7 +506,7 @@ def cmd_files():
         # The ansi theme uses the terminal palette, so it changes with the theme.
         subprocess.run(['bat', '--theme=ansi', '--color=always', '--paging=never',
                         '--style=numbers', '--line-range=1:12',
-                        os.path.join(HERE, 'theme-picker.py')])
+                        os.path.join(KITTY_DIR, 'kitty.conf')])
     exec_shell()
 
 
