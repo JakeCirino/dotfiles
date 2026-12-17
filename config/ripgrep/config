@@ -1,0 +1,11 @@
+--glob=!**/.git/*
+--glob=!**/.npm/*
+--glob=!**/.nvm/*
+--glob=!**/.pnpm/*
+--glob=!**/.cargo/*
+--glob=!**/.rustup/*
+--glob=!**/dist/*
+--glob=!**/node_modules/*
+--no-ignore-vcs
+--hidden
+--smart-case

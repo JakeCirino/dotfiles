@@ -18,6 +18,14 @@ starship              # prompt
 zoxide                # smart cd
 broot                 # directory tree nav
 fzf                   # fuzzy finder
+bat                   # cat with syntax highlighting (config/bat)
+ripgrep               # rg, used by fzf grep alt+g (config/ripgrep)
+fd                    # fast find, used by fzf pickers (config/fd)
+lsd                   # ls replacement ('l', 'lt' aliases)
+lazygit               # git TUI ('lg' alias, config/lazygit)
+just                  # task runner ('j' aliases)
+git-delta             # git diff pager (home/.gitconfig core.pager)
+rofi                  # app launcher (config/rofi)
 
 # dev tools
 openai-codex          # 'codex' CLI (OpenAI coding agent)

@@ -1,5 +1,6 @@
 # Secrets / local-only
 *.local
+!/home/.local/
 *.secret
 .env
 
@@ -14,5 +15,5 @@
 # Nushell runtime state (never track)
 config/nushell/history.sqlite3*
 
-# Generated locally (contains personal git identity) — recreated by setup/git.nu
+# Generated locally (contains personal git identity); originally written by sid-6581's setup/git.nu
 config/nushell/autoload/99-GENERATED-*.nu
