@@ -87,6 +87,11 @@ STYLE = {
         ('thick', 'full, 2 pt',
          {'draw_minimal_borders': 'no', 'window_border_width': '2pt'}),
     ]),
+    'opacity': ('Transparency', [('default', 'opaque  (kitty default)', {})] + [
+        (f'{o}', f'{o} opacity, blurred',
+         {'background_opacity': f'{o}', 'background_blur': '32'})
+        for o in ('0.95', '0.9', '0.85', '0.8')
+    ]),
     'url': ('Link underline', [
         ('default', 'curly  (kitty default)', {}),
         *[(s, s, {'url_style': s})
@@ -95,7 +100,7 @@ STYLE = {
 }
 
 MENU = ['theme', 'font_family', 'font_size', 'tabs', 'active_tab', 'cursor',
-        'trail', 'padding', 'borders', 'url']
+        'trail', 'padding', 'borders', 'opacity', 'url']
 TITLES = {'theme': 'Colour theme', 'font_family': 'Font',
           'font_size': 'Font size', **{k: v[0] for k, v in STYLE.items()}}
 DEFAULT_STATE = {k: '' for k in MENU}
@@ -283,6 +288,8 @@ launch
         ['kitty', '--config', work('base.conf'), '--config', work('preview.conf'),
          '-o', 'allow_remote_control=socket-only',
          '-o', 'remember_window_size=no',
+         # Lets load-config change background_opacity while previewing.
+         '-o', 'dynamic_background_opacity=yes',
          '-o', 'initial_window_width=120c', '-o', 'initial_window_height=36c',
          '--listen-on', 'unix:' + work('sock'),
          '--class', 'kitty-theme-preview', '--session', work('session.conf')],
