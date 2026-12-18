@@ -19,6 +19,16 @@ installed packages (`pacman -Q`, `flatpak list`), tool versions, and the
 running environment. Use this to check what is actually in effect, to compare
 it with the repo, or to find config that the repo doesn't track yet.
 
+## Propose first, implement only on a go-ahead
+
+Before changing anything in this repo, describe the change or plan to the user
+and wait for an explicit go-ahead. This covers config, keybindings, scripts,
+package lists and steering files. Name the files and the exact values you
+would set, such as which keys you would bind to what. If there is more than
+one reasonable option, offer the options and let the user pick. Do not choose
+one yourself and build it. Reading and inspecting are fine without asking. A
+go-ahead covers only the change it was given for, not the next one.
+
 ## Make every change in this repo
 
 When you're asked to change or add something, edit the files in this repo.
