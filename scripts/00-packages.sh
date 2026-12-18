@@ -14,7 +14,10 @@ mapfile -t pkgs < <(cat \
 
 if ((${#pkgs[@]})); then
   info "Installing ${#pkgs[@]} package(s) via yay (full sync/upgrade)"
-  yay -Syu --needed --noconfirm "${pkgs[@]}"
+  # TEMP (2026-12-17): xorg-server 26.1.0-2 conflicts with xf86-input-libinput
+  # 1.5.0-2 in extra (X-ABI-XINPUT_VERSION>=25). Hold xorg-server back until
+  # xf86-input-libinput is rebuilt, then drop the --ignore.
+  yay -Syu --needed --noconfirm --ignore xorg-server,xorg-server-common "${pkgs[@]}"
 else
   warn "no packages listed in packages/pacman.txt or packages/aur.txt, skipping"
 fi

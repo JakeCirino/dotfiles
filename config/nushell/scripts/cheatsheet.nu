@@ -154,7 +154,7 @@ const GIT_ORDER = [Status Staging Committing Undo Branches Sync History "Diff & 
 # first command word -> group title for non-git aliases
 const CMD_GROUPS = {
   systemctl: "Services (systemctl)", journalctl: "Logs (journalctl)"
-  yay: "Packages (yay)", lsd: "Listing files", bat: "Viewing files"
+  yay: "Packages (yay)", lsd: "Listing files", bat: "Viewing files", mdfried: "Viewing files"
   just: "Just", sudo: "Sudo"
 }
 

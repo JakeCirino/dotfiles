@@ -1,0 +1,32 @@
+# mdfried: markdown viewer that renders big headers and images via kitty.
+# Run `mdfried --print-config` for every option.
+#
+# Colours are terminal palette indices ("0"-"15") so they follow the kitty
+# theme (config/kitty/theme.conf), like bat/delta/lazygit do. "reset" means
+# the terminal default, which keeps kitty's background_opacity showing through.
+#   0 black  1 red  2 green  3 yellow  4 blue  5 magenta  6 cyan  7 white
+#   8-15 the bright versions of the same
+
+# Same font as kitty. Only used when headers fall back to images; kitty
+# supports the text sizing protocol, so it normally draws headers itself.
+font_family = "JetBrains Mono"
+
+[padding]
+type = "centered"
+width = 100
+
+[theme]
+header_color = "4"
+prefix_color = "5"            # list bullets / numbering
+emphasis_color = "3"
+link_fg = "4"
+link_bg = "reset"
+code_fg = "2"
+code_bg = "0"
+hr_color = "8"
+table_border_color = "8"
+table_header_color = "4"
+blockquote_colors = ["5", "4", "6", "2", "3", "1"]  # one per nesting level
+# Code blocks use a fixed theme: mdfried has no terminal-palette option.
+# Change this if you switch kitty themes (e.g. "Catppuccin Mocha", "Nord").
+code_theme = "Catppuccin Macchiato"

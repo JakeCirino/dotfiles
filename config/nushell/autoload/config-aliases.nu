@@ -57,3 +57,7 @@ export alias bnl = bat --number --line-range
 export alias bp = bat --plain
 export alias bpl = bat --plain --line-range
 export alias bl = bat --line-range
+
+# Markdown
+export alias md = mdfried
+export alias mdw = mdfried --watch
