@@ -30,6 +30,9 @@ rofi                  # app launcher (config/rofi)
 
 # dev tools
 openai-codex          # 'codex' CLI (OpenAI coding agent)
+jq                    # JSON tool, used by scripts/30-claude-plugins.sh
+nodejs                # runs npx-based MCP servers (Playwright plugin)
+npm                   # provides npx
 
 # fonts
 ttf-jetbrains-mono
