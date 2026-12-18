@@ -15,8 +15,5 @@
 # Nushell runtime state (never track)
 config/nushell/history.sqlite3*
 
-# md-tui runtime state (theme picked with T)
-config/mdt/selected-theme
-
 # Generated locally (contains personal git identity); originally written by sid-6581's setup/git.nu
 config/nushell/autoload/99-GENERATED-*.nu

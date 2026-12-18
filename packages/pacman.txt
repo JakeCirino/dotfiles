@@ -20,7 +20,6 @@ broot                 # directory tree nav
 fzf                   # fuzzy finder
 bat                   # cat with syntax highlighting (config/bat)
 mdfried               # markdown viewer, big headers/images ('md' alias, config/mdfried)
-md-tui                # interactive markdown browser 'mdt' (config/mdt)
 ripgrep               # rg, used by fzf grep alt+g (config/ripgrep)
 fd                    # fast find, used by fzf pickers (config/fd)
 lsd                   # ls replacement ('l', 'lt' aliases)
