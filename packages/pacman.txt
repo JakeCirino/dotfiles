@@ -33,6 +33,13 @@ openai-codex          # 'codex' CLI (OpenAI coding agent)
 jq                    # JSON tool, used by scripts/30-claude-plugins.sh
 nodejs                # runs npx-based MCP servers (Playwright plugin)
 npm                   # provides npx
+uv                    # provides uvx, runs uvx-based MCP servers (Blender)
+
+# game dev
+godot                 # Godot 4 engine (GDScript)
+
+# 3d
+blender               # 3D modelling, driven by Claude via MCP (scripts/31-blender-mcp.sh)
 
 # fonts
 ttf-jetbrains-mono
