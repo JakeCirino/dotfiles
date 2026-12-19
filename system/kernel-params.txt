@@ -1,0 +1,7 @@
+# Extra kernel command-line parameters, kept in /etc/kernel/cmdline by
+# scripts/05-kernel-params.sh. Remove a line and re-run that step to drop it.
+#
+# 2026-12-18: NVIDIA 620.x multi-monitor page-flip timeouts (NVIDIA bug
+# 7126445) turn KWin Wayland into a slideshow. NVIDIA's suggested workaround;
+# drop it once a fixed driver ships (see packages/pinned.txt).
+nvidia_modeset.opportunistic_flip_sync=0

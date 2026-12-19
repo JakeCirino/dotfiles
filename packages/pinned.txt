@@ -7,6 +7,14 @@
 # to nvidia 615.71.09 / kernel 7.2.6 / egl-wayland 1.1.22 and held them.
 # nvidia-open is built against a specific kernel, so the kernel is held too.
 # Unpin once a newer nvidia release fixes the pageflip timeouts.
+#
+# 2026-12-18: xorg-server 26 forced an update; naming linux/nvidia explicitly
+# in `pacman -S` bypassed IgnorePkg, so the held versions are now kernel 7.3.9
+# / nvidia 620.85.02 and the timeouts are back (NVIDIA bug 7126445: page-flip
+# timeouts with more than one display). Trying NVIDIA's workaround in
+# system/kernel-params.txt. If it doesn't help, roll back from the pacman cache
+# to linux{,-headers} 7.2.6.arch2-1 + nvidia-open 615.71.09-3 + nvidia-utils
+# 615.71.09-1. egl-wayland stays at 1.1.22 for that rollback.
 linux
 linux-headers
 nvidia-open
