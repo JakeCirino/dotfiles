@@ -22,6 +22,7 @@ const KITTY = [
     ["Mod N", "new tab running nvim"]
     ["Mod Y", "new tab running yazi"]
     ["Mod F", "new tab running spf"]
+    ["Mod [  Mod ]", "previous / next tab"]
     ["Ctrl Tab", "next tab  (also Ctrl PgDn)"]
     ["Ctrl Shift Tab", "previous tab  (also Ctrl PgUp)"]
     ["Mod W", "close split / tab"]
@@ -36,7 +37,7 @@ const KITTY = [
   {title: "Scrolling", rows: [
     ["Shift ↑ ↓", "scroll a line"]
     ["Shift PgUp PgDn", "scroll a page"]
-    ["Mod [  Mod ]", "jump to prev / next prompt"]
+    ["Mod Z  Mod X", "jump to prev / next prompt"]
     ["Mod .", "open scrollback in nvim"]
   ]}
   {title: "Clipboard & misc", rows: [

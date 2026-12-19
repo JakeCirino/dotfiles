@@ -10,6 +10,9 @@ PointerAccelerationProfile=1
 PointerAcceleration=0.000
 PointerAccelerationProfile=1
 
+[Libinput][1133][49307][Logitech PRO X 2]
+PointerAccelerationProfile=1
+
 [Libinput][1133][50503][Logitech USB Receiver]
 PointerAcceleration=0.000
 PointerAccelerationProfile=1
