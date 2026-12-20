@@ -1,12 +1,12 @@
 {
-  "model": "opus",
+  "model": "sonnet",
   "enabledPlugins": {
     "playwright@claude-plugins-official": true
   },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5": {
-      "effortLevel": "xhigh"
+      "effortLevel": "high"
     },
     "claude-opus-5-5": {
       "effortLevel": "high"

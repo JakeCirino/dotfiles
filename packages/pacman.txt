@@ -26,6 +26,7 @@ lsd                   # ls replacement ('l', 'lt' aliases)
 lazygit               # git TUI ('lg' alias, config/lazygit)
 just                  # task runner ('j' aliases)
 git-delta             # git diff pager (home/.gitconfig core.pager)
+git-lfs               # large file storage (home/.gitconfig filter.lfs)
 rofi                  # app launcher (config/rofi)
 
 # dev tools
