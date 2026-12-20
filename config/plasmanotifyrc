@@ -1,0 +1,15 @@
+[Applications][@other]
+ShowPopups=false
+
+[Applications][discord]
+Seen=true
+ShowPopups=false
+
+[Applications][kitty]
+Seen=true
+
+[Applications][vesktop]
+Seen=true
+
+[Notifications]
+PopupPosition=TopCenter
