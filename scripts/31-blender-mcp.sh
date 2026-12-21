@@ -3,9 +3,9 @@
 # can model in a running Blender.
 #
 # Two parts, both machine state outside the repo:
-#   1. The MCP server: registered with Claude Code at user scope (it lives in
-#      ~/.claude.json, which stow doesn't manage). uvx fetches it on demand.
-#      Telemetry is turned off.
+#   1. The MCP server: not registered globally. Add it per repo at local scope
+#      (stored in ~/.claude.json under that repo's path, nothing in its git);
+#      the command is printed below. uvx fetches it on demand. Telemetry is off.
 #   2. The Blender add-on: copied into ~/.config/blender/<ver>/scripts/addons/.
 #      Enabling it is a one-time click in Blender (printed below).
 #
@@ -20,14 +20,8 @@ fi
 UVX="$(command -v uvx)"
 
 # --- 1. MCP server -------------------------------------------------------------
-if ! command -v claude >/dev/null 2>&1; then
-  warn "claude not installed; skipping Blender MCP registration"
-elif claude mcp get blender >/dev/null 2>&1; then
-  ok "blender MCP server already registered"
-else
-  info "Registering blender MCP server with Claude Code (user scope)"
-  claude mcp add --scope user blender -e DISABLE_TELEMETRY=true -- "$UVX" mcp-for-blender
-fi
+info "Blender MCP is per repo. To enable it, run this from the repo root:"
+info "  claude mcp add --scope local blender -e DISABLE_TELEMETRY=true -- $UVX mcp-for-blender"
 
 # --- 2. Blender add-on -----------------------------------------------------------
 if ! command -v blender >/dev/null 2>&1; then

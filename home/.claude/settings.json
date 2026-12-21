@@ -1,7 +1,7 @@
 {
   "model": "opus",
   "enabledPlugins": {
-    "playwright@claude-plugins-official": true
+    "playwright@claude-plugins-official": false
   },
   "effortLevel": "medium",
   "modelSettings": {
