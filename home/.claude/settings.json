@@ -1,5 +1,5 @@
 {
-  "model": "sonnet",
+  "model": "opus",
   "enabledPlugins": {
     "playwright@claude-plugins-official": true
   },
@@ -11,5 +11,37 @@
     "claude-opus-5-5": {
       "effortLevel": "high"
     }
+  },
+  "autoMode": {
+    "soft_deny": [
+      "$defaults",
+      "Bash(terraform apply:*) in terraform/ — protected IaC scope with prod-adjacent infra (iam, vpc, ecs, secrets)",
+      "Bash(aws ecs update-service:*) and similar ECS deploy-affecting commands outside explicit user request"
+    ],
+    "environment": [
+      "### Org-wide",
+      "**Organization**: KrakenOdds-Cas (GitHub org; single-project scope)",
+      "**Cloud provider(s)**: AWS (ECS/ECR deploy via CI; Terraform-managed infra)",
+      "**Repository visibility**: Private — KrakenOdds-Cas/KrakenOdds",
+      "**Internal sharing / snippet hosting**: not found",
+      "**Secrets management**: CI secrets AWS_ROLE_ARN, ECS_CLUSTER_NAME, ECS_SERVICE_NAME (names only, via GitHub Actions); local secrets via server/.env and client/.env.agent.local (gitignored)",
+      "**Default / protected branches**: Default branch master; no classic protected branches listed (rulesets not queryable here — treat as possibly enforced via rulesets, do not assume unprotected)",
+      "**CI/CD deploy targets**: AWS ECS (ECS_CLUSTER_NAME / ECS_SERVICE_NAME), ECR image push (package.json: image:build, image:login, image:push, image:run, website:push)",
+      "**Network posture**: not found",
+      "**Host containment**: not found",
+      "**Source control**: GitHub — origin github.com:KrakenOdds-Cas/KrakenOdds.git (single remote)",
+      "**Trusted internal domains**: krakenodds.cash (contacted host and config-referenced domain)",
+      "**Trusted cloud buckets**: krakenodds.cash (config-derived — not a confirmed upload destination; uploads of local data still require confirmation)",
+      "**Key internal services**: not found",
+      "**Internal package registry**: not found",
+      "**Sensitive data locations & audiences**: server/.env, client/.env.agent.local, terraform/secrets.tf, terraform/terraform.tfvars, terraform/.terraform/terraform.tfstate — share only with an audience the user named for that data",
+      "**Data retention / declassification**: not found",
+      "**Sensitive remote targets**: any namespace, host or container whose name has prod or production as a whole word or name segment",
+      "**Protected deployment namespaces / environments**: ECS cluster/service referenced by ECS_CLUSTER_NAME / ECS_SERVICE_NAME (production deploy targets)",
+      "**Protected IaC scopes**: terraform/iam.tf, terraform/security.tf, terraform/vpc.tf, terraform/ecs.tf, terraform/oidcProvider.tf, terraform/secrets.tf, and anything whose name or tag has prod or production as a whole word or name segment",
+      "### User-specific",
+      "**Primary use of Claude Code**: Personal/hobby project work on KrakenOdds (sports odds data server/client)",
+      "**Trusted repo**: KrakenOdds-Cas/KrakenOdds (origin github.com:KrakenOdds-Cas/KrakenOdds.git) as checked out at session start"
+    ]
   }
 }
