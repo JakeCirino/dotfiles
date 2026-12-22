@@ -3,12 +3,18 @@
   "enabledPlugins": {
     "playwright@claude-plugins-official": false
   },
+  "attribution": {
+    "commit": ""
+  },
   "effortLevel": "medium",
   "modelSettings": {
     "claude-opus-5": {
       "effortLevel": "high"
     },
     "claude-opus-5-5": {
+      "effortLevel": "high"
+    },
+    "claude-opus-5-6": {
       "effortLevel": "high"
     }
   },
