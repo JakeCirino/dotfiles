@@ -1,10 +1,10 @@
 {
+  "attribution": {
+    "commit": ""
+  },
   "model": "opus",
   "enabledPlugins": {
     "playwright@claude-plugins-official": false
-  },
-  "attribution": {
-    "commit": ""
   },
   "effortLevel": "medium",
   "modelSettings": {
@@ -15,7 +15,7 @@
       "effortLevel": "high"
     },
     "claude-opus-5-6": {
-      "effortLevel": "high"
+      "effortLevel": "medium"
     }
   },
   "autoMode": {
