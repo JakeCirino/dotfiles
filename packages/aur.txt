@@ -12,6 +12,7 @@ dbeaver-ce-bin
 claude-code
 kiro-cli
 carapace
+vinegar
 
 # fonts
 ttf-google-fonts-git
