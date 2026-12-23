@@ -13,6 +13,8 @@ claude-code
 kiro-cli
 carapace
 vinegar
+rojo-bin
+lune-bin
 
 # fonts
 ttf-google-fonts-git
