@@ -20,7 +20,7 @@
 [safe]
   directory = *
 [init]
-  defaultBranch = main
+  defaultBranch = master
 [credential]
   helper = store
 [merge]
