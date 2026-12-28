@@ -1,0 +1,96 @@
+#!/usr/bin/env bash
+# Crop an image to an aspect ratio, choosing which part of it to keep.
+set -euo pipefail
+export LC_ALL=C
+
+usage() {
+  cat <<'USAGE'
+Usage: crop-ratio [-f] [-o OUTPUT] IMAGE RATIO [KEEP]
+
+  RATIO  16:9, 4x5, 3/2, 1.91:1 or a single number such as 1.5
+  KEEP   part of the image to preserve (default: center). One of
+         left, right, top, bottom, center, or a pair such as left,bottom
+
+  -o OUTPUT  where to write (default: IMAGE_cropped.<ext>, next to IMAGE)
+  -f         overwrite OUTPUT if it exists
+  -h         show this help
+
+Only one dimension is ever cropped, so the half of KEEP that applies to the
+other dimension has no effect: "left,bottom" acts as "left" when the image is
+too wide for RATIO, and as "bottom" when it is too tall.
+USAGE
+}
+
+die() { printf 'crop-ratio: %s\n' "$*" >&2; exit 1; }
+
+force=0 output=
+while getopts ':fo:h' opt; do
+  case $opt in
+    f) force=1 ;;
+    o) output=$OPTARG ;;
+    h) usage; exit 0 ;;
+    :) die "-$OPTARG needs a value" ;;
+    *) die "unknown option -$OPTARG (see -h)" ;;
+  esac
+done
+shift $((OPTIND - 1))
+(($# == 2 || $# == 3)) || { usage >&2; exit 2; }
+
+input=$1 ratio=$2 keep=${3:-center}
+command -v magick >/dev/null || die 'ImageMagick 7 (magick) is not installed'
+[[ -f $input ]] || die "no such file: $input"
+
+# --- ratio ---
+num='([0-9]+\.?[0-9]*|\.[0-9]+)'
+[[ $ratio =~ ^$num([:x/]$num)?$ ]] || die "bad ratio: $ratio (try 16:9)"
+rw=${BASH_REMATCH[1]} rh=${BASH_REMATCH[3]:-1}
+awk -v a="$rw" -v b="$rh" 'BEGIN { exit !(a > 0 && b > 0) }' ||
+  die "ratio must be greater than zero: $ratio"
+
+# --- part to keep, as an ImageMagick gravity ---
+horiz='' vert=''
+IFS=, read -ra parts <<<"${keep,,}"
+for part in "${parts[@]}"; do
+  case ${part//[[:space:]]/} in
+    left)   [[ $horiz != East ]]  || die 'left and right conflict'; horiz=West ;;
+    right)  [[ $horiz != West ]]  || die 'left and right conflict'; horiz=East ;;
+    top)    [[ $vert != South ]]  || die 'top and bottom conflict'; vert=North ;;
+    bottom) [[ $vert != North ]]  || die 'top and bottom conflict'; vert=South ;;
+    center) ;;
+    *) die "bad position: '$part' (use left, right, top, bottom, center)" ;;
+  esac
+done
+gravity=$vert$horiz
+gravity=${gravity:-Center}
+
+# --- output path ---
+if [[ -z $output ]]; then
+  dir=$(dirname -- "$input") base=$(basename -- "$input") ext=
+  [[ $base == ?*.* ]] && ext=.${base##*.}
+  output=${dir%/}/${base%"$ext"}_cropped$ext
+fi
+[[ ! -e $output ]] || ((force)) || die "$output exists (use -f to overwrite)"
+
+# Make names safe for ImageMagick: a leading "-" is an option and "%d" is a
+# frame number.
+im_path() {
+  local p=$1
+  [[ $p == /* ]] || p=./$p
+  printf '%s' "${p//%/%%}"
+}
+src=$(im_path "$input")[0]
+dst=$(im_path "$output")
+
+# --- crop ---
+# Measure after applying EXIF rotation, so "left" means left as displayed.
+read -r w h < <(magick "$src" -auto-orient -format '%w %h\n' info:) ||
+  die "cannot read image: $input"
+read -r cw ch < <(awk -v w="$w" -v h="$h" -v a="$rw" -v b="$rh" 'BEGIN {
+  if (w * b > h * a) { cw = int(h * a / b + 0.5); ch = h }
+  else               { cw = w; ch = int(w * b / a + 0.5) }
+  print (cw < 1 ? 1 : cw), (ch < 1 ? 1 : ch)
+}')
+
+magick "$src" -auto-orient -gravity "$gravity" \
+  -crop "${cw}x${ch}+0+0" +repage "$dst"
+printf '%s (%sx%s -> %sx%s)\n' "${output#./}" "$w" "$h" "$cw" "$ch"

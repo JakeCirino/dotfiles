@@ -42,6 +42,9 @@ godot                 # Godot 4 engine (GDScript)
 # 3d
 blender               # 3D modelling, driven by Claude via MCP (scripts/31-blender-mcp.sh)
 
+# images
+imagemagick           # magick, used by home/.local/bin/crop-ratio
+
 # fonts
 ttf-jetbrains-mono
 ttf-jetbrains-mono-nerd
