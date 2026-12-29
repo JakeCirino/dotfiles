@@ -18,6 +18,7 @@
       "effortLevel": "high"
     }
   },
+  "autoMemoryEnabled": false,
   "autoMode": {
     "soft_deny": [
       "$defaults",
