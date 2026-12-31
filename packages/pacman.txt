@@ -34,13 +34,18 @@ openai-codex          # 'codex' CLI (OpenAI coding agent)
 jq                    # JSON tool, used by scripts/30-claude-plugins.sh
 nodejs                # runs npx-based MCP servers (Playwright plugin)
 npm                   # provides npx
-uv                    # provides uvx, runs uvx-based MCP servers (Blender)
+uv                    # provides uvx, runs uvx-based MCP servers (Blender, REAPER)
 
 # game dev
 godot                 # Godot 4 engine (GDScript)
 
 # 3d
 blender               # 3D modelling, driven by Claude via MCP (scripts/31-blender-mcp.sh)
+
+# audio
+reaper                # DAW, driven by Claude via MCP (scripts/32-reaper-mcp.sh)
+surge-xt-vst3         # synth plugin for REAPER
+sfizz-vst3            # SFZ sample player plugin for REAPER
 
 # images
 imagemagick           # magick, used by home/.local/bin/crop-ratio
